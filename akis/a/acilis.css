@@ -1,0 +1,83 @@
+/* Akış – the same canvas travels from a dark studio into the daylight scene. */
+#rt-stage {
+  position:fixed;inset:0;overflow:hidden;z-index:1000;isolation:isolate;
+  color:#f2f7ff;cursor:pointer;user-select:none;touch-action:pan-y;
+  --box:min(110svh,116vw,1540px);
+  --axis:calc(50% + var(--box)*.151);
+}
+#rt-stage *{pointer-events:none}
+#rt-stage .rt-room,#rt-stage .rt-dust{position:absolute;inset:0;overflow:hidden}
+#rt-stage .rt-room{
+  background:
+    radial-gradient(ellipse 68% 65% at 50% var(--axis),#184c95 0%,#071b3c 44%,transparent 83%),
+    radial-gradient(ellipse 82% 100% at 20% -30%,#0b3472,transparent 68%),
+    #010918
+}
+#rt-stage .rt-room::before{
+  content:"";position:absolute;inset:-32% -12% 16%;
+  background:
+    linear-gradient(122deg,transparent 19%,#488bff14 27%,transparent 40%),
+    linear-gradient(120deg,transparent 32%,#a1c8ff12 36%,transparent 48%),
+    linear-gradient(124deg,transparent 42%,#83b6ff12 52%,transparent 66%);
+  mask-image:linear-gradient(170deg,#000 5%,transparent 93%);
+  transform:translateX(var(--drift,0%))
+}
+#rt-stage .rt-floor{
+  position:absolute;top:var(--axis);left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse 48% 53% at 50% 0%,#061c3c00 12%,#030e26b0 60%,#020917fc 100%),
+    linear-gradient(0deg,#020712 3%,#0a254b 77%,#163c72);
+  mask-image:linear-gradient(transparent,black 8%);
+}
+#rt-stage .rt-pool{
+  position:absolute;top:var(--axis);left:50%;width:calc(var(--box)*.92);
+  height:calc(var(--box)*.135);transform:translate(-50%,-44%);
+  background:
+    radial-gradient(ellipse closest-side at 42% 50%,#82b9ffb0 1%,#3274e585 36%,#3886ff19 62%,transparent),
+    radial-gradient(ellipse closest-side at 68% 53%,#ffcbab88 2%,#ff69027e 36%,transparent);
+  filter:blur(4px)
+}
+#rt-stage .rt-pool::after{
+  content:'';position:absolute;inset:32% 22% 30%;
+  background:radial-gradient(ellipse closest-side,#000816c7,transparent);
+}
+#rt-stage .rt-dust i{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--w);
+  background:#f4f8ff;border-radius:50%;opacity:var(--intensity);
+  box-shadow:0 0 8px #87b7ff;animation:rt-float 3.5s ease-in-out both
+}
+@keyframes rt-float{to{transform:translate(10px,-46px);opacity:.14}}
+#rt-stage .rt-actor{
+  position:absolute;top:50%;left:50%;width:var(--box);height:var(--box);
+  margin:calc(var(--box)*-.5) 0 0 calc(var(--box)*-.5);transform-origin:center
+}
+#rt-stage canvas{display:block;width:100%;height:100%}
+#rt-stage .rt-word{
+  position:absolute;top:calc(var(--axis) + var(--box)*.077);left:50%;
+  width:calc(var(--box)*.337);aspect-ratio:667/111;
+  transform:translateX(-50%);overflow:hidden;mix-blend-mode:screen;opacity:0
+}
+#rt-stage .rt-word img{
+  position:absolute;max-width:none;width:146.48%;height:auto;left:-36.65%;top:-83.8%;
+  filter:invert(1) grayscale(1) contrast(1.42) brightness(1.27);
+}
+#rt-stage .rt-flash{
+  position:absolute;top:calc(var(--axis) - var(--box)*.12);left:50%;
+  height:calc(var(--box)*.075);width:calc(var(--box)*.6);
+  background:radial-gradient(ellipse closest-side,#fffbfa 0%,#ffb58099 7%,#6295ff33 29%,transparent 96%);
+  mix-blend-mode:screen;opacity:0;transform:translate(-50%,-50%);
+}
+#rt-stage button{
+  transition:color .18s;
+  position:absolute;right:max(20px,3vw,env(safe-area-inset-right));bottom:max(20px,3vh,env(safe-area-inset-bottom));
+  pointer-events:auto;display:flex;align-items:center;gap:9px;justify-content:center;
+  min-height:44px;min-width:80px;color:inherit;font-size:14px;letter-spacing:0;font-weight:520;
+}
+#rt-stage button:hover,#rt-stage button:focus-visible{color:#ffab74;text-decoration:underline;text-underline-offset:4px}
+#rt-stage~main #model,#rt-stage~main #spin{visibility:hidden}
+@media(max-height:450px){#rt-stage{--box:min(95svh,104vw)}}
+@media(max-width:600px) and (orientation:portrait){
+  #rt-stage{--box:min(133vw,104svh)}
+  #rt-stage .rt-word{width:calc(var(--box)*.38)}
+}
+@media print,(prefers-reduced-motion:reduce){#rt-stage{display:none}}

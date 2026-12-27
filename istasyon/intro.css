@@ -1,0 +1,116 @@
+/* The site remains usable if the introduction script is unavailable. */
+#rt-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#rt-opening .rt-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+#rt-opening:not(.rt-playing) .rt-art { visibility: hidden }
+#rt-opening .rt-skip {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(clamp(14px, 3vw, 50px), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: none;
+}
+#rt-opening .rt-skip:hover { text-decoration: underline; text-underline-offset: 4px }
+#rt-opening .rt-skip svg { flex: none; width: 16px; height: 16px }
+@media (prefers-reduced-motion: reduce), print {
+  #rt-opening { display: none }
+}
+
+#rt-opening {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 56%, #dedaff, #f5f5fc 70%);
+}
+#rt-opening .rt-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #57569030 .85px, transparent 1px) center / 19px 19px;
+}
+#rt-opening .rt-machine {
+  position: relative;
+  width: min(86vw, 78vh, 650px);
+  aspect-ratio: 650/550;
+}
+#rt-opening .rt-case {
+  position: absolute;
+  inset: 0 0 56%;
+  border-radius: 6% 6% 5% 5% / 14% 14% 11% 11%;
+  background: linear-gradient(90deg,#151327,#302f4b 4%,#202035 12%,#14142a 87%,#35334a 98%,#1d1b35);
+  box-shadow: inset 0 -5px 6px #121128, 0 5px 8px #17133352, 0 26px 48px -10px #2417666b;
+}
+#rt-opening .rt-panel {
+  position: absolute;
+  inset: 0 0 34%;
+  border-radius: 6% 6% 4% 4% / 21% 21% 13% 13%;
+  background: linear-gradient(90deg,#3b29b5,#6c57fb 4%,transparent 10% 92%,#503ad8 97%,#3928be),
+              linear-gradient(#826dff, #6551fc 72%,#513ada 76%,#4732d4 90%,#3829b9);
+  box-shadow: inset 0 3px 4px #b9adff, 0 4px 8px #070326c9;
+}
+#rt-opening .rt-vents {
+  position: absolute;
+  inset: 26% 64% 48% 9%;
+  transform: skewX(-12deg);
+  background: repeating-linear-gradient(90deg, #281a9c 0 3%, #af9fff 3% 4%, transparent 4% 9%);
+}
+#rt-opening .rt-power {
+  position: absolute;
+  inset: 25% 8.5% 47% 71%;
+  background: linear-gradient(#141429,#383853);
+  box-shadow: 0 2px 2px #aa98ff,inset 0 3px 6px #030318a6;
+  border-radius: 100px;
+}
+#rt-opening .rt-power i {
+  position: absolute;
+  inset: 42% 16%;
+  background: #86ffda;
+  border-radius: 90px;
+  box-shadow: 0 0 9px #00ff9c;
+}
+#rt-opening .rt-slot {
+  position: absolute;
+  inset: 75% 6% 13%;
+  border-radius: 30px;
+  background: #080616;
+  box-shadow: 0 2px 2px #5c5978, inset 0 -2px 3px #080713;
+}
+#rt-opening .rt-feed { position: absolute; inset: 35.5% 10% -6%; overflow: hidden }
+#rt-opening .rt-feed::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 85%;
+  background: linear-gradient(#080616a6, #32304426 51%, transparent);
+}
+#rt-opening .rt-ticket {
+  position: relative;
+  width: 92%;
+  margin: 0 auto;
+  background: linear-gradient(175deg,#ebebf7,#fff 40%,#fafaff);
+  box-shadow: 0 14px 20px -10px #1f165b66, 0 2px 2px #20203729;
+  border-radius: 0 0 3% 3%;
+  overflow: hidden;
+}
+#rt-opening .rt-ticket svg { display: block; width: 100% }
+#rt-opening .rt-light {
+  position: absolute;
+  inset: 44% 3% auto;
+  height: 3px;
+  background: #2bffc0;
+  box-shadow: 0 0 6px #08c99f, 0 -5px 18px #00f7b7d1;
+}

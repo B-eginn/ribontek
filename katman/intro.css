@@ -1,0 +1,99 @@
+/* The site remains usable if the introduction script is unavailable. */
+#rt-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#rt-opening .rt-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+#rt-opening:not(.rt-playing) .rt-art { visibility: hidden }
+#rt-opening .rt-skip {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(clamp(14px, 3vw, 50px), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: none;
+}
+#rt-opening .rt-skip:hover { text-decoration: underline; text-underline-offset: 4px }
+#rt-opening .rt-skip svg { flex: none; width: 16px; height: 16px }
+@media (prefers-reduced-motion: reduce), print {
+  #rt-opening { display: none }
+}
+
+#rt-opening { color: #1b1916 }
+#rt-opening:not(.rt-playing) { background: var(--fire) }
+#rt-opening .rt-art { display: grid; place-items: center }
+#rt-opening .rt-ink {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 16% 3%, #ff673cd1, transparent 68%),
+              linear-gradient(145deg, #ef3f1e00 50%, #b8240526), var(--fire);
+}
+#rt-opening :is(.rt-ink, .rt-paper, .rt-carrier)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(media/kagit.png);
+  opacity: .12;
+  mix-blend-mode: soft-light;
+}
+#rt-opening .rt-stack {
+  position: relative;
+  width: min(68vh, 73vw, 710px);
+  aspect-ratio: 744/506;
+  transform: rotate(-10deg);
+}
+#rt-opening .rt-carrier {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cpath d='M10 15h10m-5-5v10' stroke='%2387674455' fill='none'/%3E%3C/svg%3E") 0 0 / 10% auto,
+              linear-gradient(140deg,#f5eed8,#ebdfc4,#cbb696);
+  box-shadow: 0 2px 1px #99744c, 4px 9px 13px #47130026, 8px 28px 42px #6415077a;
+}
+#rt-opening .rt-glue,
+#rt-opening .rt-paper {
+  position: absolute;
+  inset: 4.94% 3.36%;
+  border-radius: 3.45% / 5.26%;
+}
+#rt-opening .rt-glue {
+  background: linear-gradient(125deg,#fff9e5,#ead2a5 88%,#b89566);
+  box-shadow: 0 2px 3px #54301465, 0 10px 25px #69140031;
+}
+#rt-opening .rt-paper {
+  background: linear-gradient(136deg,#fffef9 20%, #fffdf6 64%, #e4dcd0);
+  overflow: hidden;
+  box-shadow: 0 2px 2px #391d0d38;
+}
+#rt-opening .rt-paper svg { width: 100%; height: 100%; display: block }
+#rt-opening .rt-paper::after { opacity: .07; mix-blend-mode: multiply }
+#rt-opening .rt-peel {
+  position: absolute;
+  bottom: 4.94%;
+  right: 3.36%;
+  width: 39%;
+  aspect-ratio: 1;
+  transform-origin: bottom right;
+  filter: drop-shadow(-7px -7px 6px #2814034d);
+}
+#rt-opening .rt-peel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 7% 91%, 12% 80%, 16% 67%, 18% 52%, 19% 29%, 20% 24%, 22% 21%, 25% 20%, 52% 18%, 67% 16%, 80% 12%, 91% 7%, 100% 0%, 100% 100%);
+  background: linear-gradient(135deg, #e7d7c0 20%, #fffdf3 30%, #f9f5ec 36%, #c6b7a4 44%, #725f48 49%, #412c16 50%, #5a35168c 51%, #ebd3a400 62%);
+}

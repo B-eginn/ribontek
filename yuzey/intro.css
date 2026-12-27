@@ -1,0 +1,71 @@
+/* The site remains usable if the introduction script is unavailable. */
+#rt-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#rt-opening .rt-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+#rt-opening:not(.rt-playing) .rt-art { visibility: hidden }
+#rt-opening .rt-skip {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(clamp(14px, 3vw, 50px), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: none;
+}
+#rt-opening .rt-skip:hover { text-decoration: underline; text-underline-offset: 4px }
+#rt-opening .rt-skip svg { flex: none; width: 16px; height: 16px }
+@media (prefers-reduced-motion: reduce), print {
+  #rt-opening { display: none }
+}
+
+#rt-opening {
+  color: #e9fffa;
+  background: radial-gradient(ellipse at 60% 50%, #345659, #102427 47%, var(--bg) 83%);
+}
+#rt-opening .rt-art { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center }
+#rt-opening .rt-reel {
+  position: relative;
+  width: max(160vw, 172vh);
+  height: min(78vh, 76vw);
+  transform: rotate(-13deg);
+}
+#rt-opening .rt-strip {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+#rt-opening .rt-film { display: block; width: 100%; height: 100% }
+#rt-opening .rt-print {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  mix-blend-mode: screen;
+}
+#rt-opening .rt-print img {
+  display: block;
+  width: min(46vw, 68vh, 900px);
+  height: auto;
+  clip-path: inset(6% 4%);
+  filter: invert(1) grayscale(1) contrast(1.5) brightness(1.28);
+}
+@media (max-aspect-ratio: 1/1) {
+  #rt-opening .rt-reel { width: max(260vw,110vh); height: min(64vh,100vw); transform: rotate(-22deg) }
+  #rt-opening .rt-print img { width: 78vw }
+}

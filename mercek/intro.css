@@ -1,0 +1,77 @@
+/* The site remains usable if the introduction script is unavailable. */
+#rt-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#rt-opening .rt-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+#rt-opening:not(.rt-playing) .rt-art { visibility: hidden }
+#rt-opening .rt-skip {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(clamp(14px, 3vw, 50px), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: none;
+}
+#rt-opening .rt-skip:hover { text-decoration: underline; text-underline-offset: 4px }
+#rt-opening .rt-skip svg { flex: none; width: 16px; height: 16px }
+@media (prefers-reduced-motion: reduce), print {
+  #rt-opening { display: none }
+}
+
+#rt-opening { color: var(--paper); background: #11140d }
+#rt-opening .rt-art { display: grid; place-items: center }
+#rt-opening .rt-field {
+  position: absolute;
+  inset: -3%;
+  background: radial-gradient(ellipse at 50% 49%, #1a130e1a, #10110bba 78%),
+              url(assets/black.webp) 56% 46% / cover;
+  filter: blur(9px);
+  opacity: .82;
+}
+#rt-opening .rt-lens {
+  position: relative;
+  width: min(79vh, 85vw, 840px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1b19144d;
+  box-shadow: 0 14px 52px #0006, inset 0 0 34px #100d0a8c;
+}
+#rt-opening .rt-glass {
+  position: absolute;
+  inset: 6.4%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(160deg,#fff1,transparent 32%,#100d09a8 49%,#1711082b 73%),
+              url(assets/black.webp) 76% 51% / auto 144%;
+  box-shadow: inset 5px 7px 24px #0009, inset -3px -4px 12px #ffbe7730;
+}
+#rt-opening .rt-dial, #rt-opening .rt-sights {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#rt-opening .rt-word {
+  position: absolute;
+  font: 400 min(14.2vh, 15.1vw, 151px)/1 var(--serif);
+  letter-spacing: -.045em;
+  text-shadow: 0 3px 24px #130c06;
+}
+#rt-opening .rt-word i { font-style: italic; color: #ffe7c7 }

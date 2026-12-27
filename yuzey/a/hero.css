@@ -1,0 +1,27 @@
+/* Local product stage */
+.stage{background:radial-gradient(ellipse 42% 57% at 73% 43%,#344a4e 0%,#1d3337 35%,#102225 63%,#07111200 100%)}
+.obj{inset:0 1% 120px auto;width:54.5%;z-index:0;mask-image:none;background:none;isolation:isolate}
+.obj:before,.obj:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.obj:before{background:url(ribon-rulo.webp) center/contain no-repeat}
+.obj[data-surface="1"]:before{background-image:url(etiket-rulo.webp)}
+.obj.live:before{opacity:0}
+.obj:after{background:url(sack.webp) 52% 42% /cover no-repeat;inset:0 -6vw 3px 0;mask-image:linear-gradient(90deg,transparent 0%,#0005 15%,black 52%);opacity:0;transition:opacity .42s}
+.obj[data-surface="2"]:before{opacity:0}
+.obj[data-surface="2"]:after{opacity:1}
+.obj[data-surface="2"] canvas{opacity:0;pointer-events:none}
+.obj.live:not([data-surface="2"]) canvas{cursor:grab;touch-action:pan-y}
+.obj.live:not([data-surface="2"]) canvas:active{cursor:grabbing}
+#sculpt{transition:opacity .25s}
+.focus,.foils{position:relative}
+.focus h1{font-size:clamp(55px,min(6.86vw,10.9vh),135px)}
+.focus p{max-width:min(36vw,36ch)}
+.samples button:first-child i{background:linear-gradient(128deg,#0b1011 13%,#495553 30%,#b6c4c8 41%,#283133 52%,#05090a 68%,#4e6165)}
+.samples button:nth-child(3) i{background:repeating-linear-gradient(0deg,#a99169aa,#e7d9b548 2px),repeating-linear-gradient(94deg,#b9a583,#eae0cb 2px)}
+.foils p{max-width:53ch}
+@media(min-width:1800px){.obj{right:calc(50% - 950px);width:1070px}}
+@media(max-width:1060px){.obj{height:auto;transform:none;inset:0 0 123px auto;width:56%}}
+@media(max-width:900px){.focus h1{font-size:6.9vw}.foils p{max-width:none}.foils{min-height:139px}.obj{bottom:139px}}
+@media(max-width:680px){.stage{background:radial-gradient(ellipse 65% 31% at 51% 60%,#334a4f 0%,#14282b 53%,#07111200 100%)}.obj{inset:auto;height:clamp(270px,84vw,422px);width:100%}.focus h1{font-size:clamp(44px,12.9vw,78px)}.focus p{max-width:36ch}.foils{min-height:155px}.samples{gap:3px}.samples button{font-size:14px}} 
+@media(max-width:680px){.obj:after{inset:0;mask-image:linear-gradient(0deg,transparent 0%,black 17%,black 80%,transparent 99%)}}
+@media(prefers-reduced-motion:reduce){.obj.live:not([data-surface="2"]) canvas{cursor:default;touch-action:auto}}
+

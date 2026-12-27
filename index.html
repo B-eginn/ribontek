@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RibonTek · Web tasarımları</title>
+<meta name="description" content="RibonTek için hazırlanan altı farklı web sitesi tasarımını ve açılış animasyonlarını inceleyin.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="RibonTek · Web tasarımları">
+<meta property="og:description" content="Akış, Eşleşme, Yüzey, İstasyon, Mercek ve Katman. Altı web tasarımını inceleyin.">
+<link rel="icon" href="akis/a/cam.png">
+<style>
+@font-face{font-family:RT;src:url(akis/a/latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:RT;src:url(akis/a/latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+0300-036F,U+1E00-1EFF}
+*{box-sizing:border-box}body{margin:0;font:480 16px/1.42 RT,Arial,sans-serif;color:#01204c;background:#fff}main,header{max-width:1536px;margin:auto;padding-inline:5.3%}
+header{display:flex;justify-content:space-between;align-items:center;height:clamp(74px,7vw,104px)}
+.logo{width:clamp(146px,13vw,196px);display:block;mix-blend-mode:multiply;margin-left:-.75%}
+button{font:inherit;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:none;color:inherit;background:none}
+header button{border:1px solid #ccd4de;border-radius:25px;height:44px;padding:0 18px;gap:9px;font-size:14px;letter-spacing:-.015em;font-weight:600}
+.intro{border-top:1px solid #dde4ed;padding:clamp(24px,3vw,44px) 0 clamp(22px,2.5vw,35px);display:flex;align-items:end;justify-content:space-between;gap:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(38px,4.1vw,68px);letter-spacing:-.065em;font-weight:665;line-height:1.09}h1 span{color:#fd6301}
+p{color:#4d617c;font-size:clamp(14px,1.25vw,19px);letter-spacing:-.025em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(23px,2.15vw,36px) clamp(18px,1.9vw,34px);padding-bottom:65px}
+article{position:relative;min-width:0}
+a{display:block;text-decoration:none;color:inherit;border-radius:18px}
+.shot{position:relative;aspect-ratio:1.6;overflow:hidden;background:#eff3f9;border-radius:16px}
+.shot:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #071f441c;pointer-events:none}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.caption{display:flex;align-items:center;gap:14px;margin-top:8px;min-height:44px;padding-right:50px}
+h2{font-weight:640;font-size:clamp(21px,1.7vw,32px);letter-spacing:-.045em}
+.no{color:#5b6d87;font-size:14px;letter-spacing:-.03em;font-weight:550;border-right:1px solid #ced8e5;padding:0 13px 0 4px;line-height:1.1}
+.caption svg{color:#dd5300;transition:transform .24s}
+article button{color:#59718f;position:absolute;bottom:0;right:0;width:44px;height:44px;border-radius:50%}
+button:hover{background:#edf3fb;color:#01204c}a:hover .shot img{transform:scale(1.034)}a:hover .caption svg{transform:translate(3px,-3px)}
+:is(a,button):focus-visible{outline:3px solid #fa6b17;outline-offset:3px}
+#notice{position:fixed;bottom:23px;left:50%;transform:translateX(-50%);background:#01204c;color:white;border-radius:40px;box-shadow:0 8px 24px #09224a33;white-space:nowrap;font-size:14px;z-index:3}
+#notice:not(:empty){padding:13px 23px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:start;flex-direction:column;gap:10px}}
+@media(max-width:615px){.grid{grid-template-columns:minmax(0,1fr);gap:22px}.intro{padding-block:24px}.logo{width:135px}header button{font-size:12px;padding:0 12px;gap:6px;height:44px}header button svg{width:16px}h1{font-size:clamp(32px,9.2vw,44px)}header,main{padding-inline:5%}.caption{margin-top:5px}.shot{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="akis/a/logo.png" class="logo" alt="RibonTek"><button type="button" data-copy="all"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg> Bağlantıyı kopyala</button></header>
+<main>
+ <div class="intro"><h1>Web tasarımları<span>.</span></h1><p>İncelemek için bir tasarım seçin. Her biri yeni sekmede açılır.</p></div>
+ <div class="grid">
+   <article>
+    <a href="akis/index.html?intro=1" target="_blank" rel="noopener" aria-label="Akış tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/akis.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">21</span><h2>Akış</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="akis" title="Akış bağlantısını kopyala" aria-label="Akış bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+
+   <article>
+    <a href="eslesme/index.html?intro=1" target="_blank" rel="noopener" aria-label="Eşleşme tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/eslesme.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">20</span><h2>Eşleşme</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="eslesme" title="Eşleşme bağlantısını kopyala" aria-label="Eşleşme bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+
+   <article>
+    <a href="yuzey/index.html?intro=1" target="_blank" rel="noopener" aria-label="Yüzey tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/yuzey.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">19B</span><h2>Yüzey</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="yuzey" title="Yüzey bağlantısını kopyala" aria-label="Yüzey bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+
+   <article>
+    <a href="istasyon/index.html?intro=1" target="_blank" rel="noopener" aria-label="İstasyon tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/istasyon.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">18</span><h2>İstasyon</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="istasyon" title="İstasyon bağlantısını kopyala" aria-label="İstasyon bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+
+   <article>
+    <a href="mercek/index.html?intro=1" target="_blank" rel="noopener" aria-label="Mercek tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/mercek.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">17</span><h2>Mercek</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="mercek" title="Mercek bağlantısını kopyala" aria-label="Mercek bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+
+   <article>
+    <a href="katman/index.html?intro=1" target="_blank" rel="noopener" aria-label="Katman tasarımını yeni sekmede aç">
+     <div class="shot"><img src="onizleme/katman.webp" alt="" width="800" height="500"></div>
+     <div class="caption"><span class="no">16</span><h2>Katman</h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M5 6h13v13"/></svg></div>
+    </a>
+    <button type="button" data-copy="katman" title="Katman bağlantısını kopyala" aria-label="Katman bağlantısını kopyala"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button>
+   </article>
+ </div>
+ <div id="notice" role="status" aria-live="polite"></div>
+</main>
+<script>
+const notice=document.querySelector('#notice')
+let timer
+document.querySelectorAll('button[data-copy]').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const card=button.closest('article')
+    const link=card?card.querySelector('a').href:location.href
+    try{
+      await navigator.clipboard.writeText(link)
+      notice.textContent=(card?card.querySelector('h2').textContent+' bağlantısı':'Galeri bağlantısı')+' kopyalandı'
+      clearTimeout(timer)
+      timer=setTimeout(()=>notice.textContent='',2400)
+    }catch{window.prompt('Bağlantıyı kopyalayın',link)}
+  })
+})
+</script>
+</body>
+</html>

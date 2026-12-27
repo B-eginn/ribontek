@@ -1,0 +1,21 @@
+/* Keep the fixed controls clear of the links and type at every width. */
+#spin{bottom:0;right:-6%}
+.trail{height:119%}
+.studio .theatre{width:min(92%,1730px)}
+.home .hero-copy{position:relative;z-index:1}
+@media(min-width:901px) {
+ .names,.industry,.faq,.finish form,footer .end {padding-right:max(0px,calc(106px - var(--gutter)))}
+ .industries .industry{padding-right:max(14px,calc(117px - var(--gutter)))}
+ .contact-tray{right:clamp(12px,1.25vw,32px);gap:8px;padding:8px}
+}
+@media(max-width:700px) {
+  .trail{display:block;width:5vw;top:0;height:104%}
+  .bead{display:block;width:8px;height:8px;margin:-4px}
+  .find-fit,.collection{padding-inline:7.2vw}
+  #spin{bottom:-2%;right:-4%}
+  .home .studio{padding-bottom:114px}
+}
+@media(prefers-reduced-motion:reduce){.bead{display:none}}
+.capsule .topbtn[aria-current] {color:var(--ink)}
+.capsule .topbtn[aria-current]:hover {color:white}
+@media(max-width:700px) {#spin{right:-8%;bottom:-6%}}
